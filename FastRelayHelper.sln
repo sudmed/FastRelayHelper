@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{72122497-7DF5-4255-85AB-85937FFECB9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FastRelayHelper.Core", "src\FastRelayHelper.Core\FastRelayHelper.Core.csproj", "{C66CB4BE-30AD-453E-9435-C4C2785B1ED4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FastRelayHelper.Telegram", "src\FastRelayHelper.Telegram\FastRelayHelper.Telegram.csproj", "{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FastRelayHelper.Notifications", "src\FastRelayHelper.Notifications\FastRelayHelper.Notifications.csproj", "{CF30DC67-B7AD-44C8-B555-8FDD74462131}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FastRelayHelper.TrayApp", "src\FastRelayHelper.TrayApp\FastRelayHelper.TrayApp.csproj", "{11BEFD4C-549A-4944-B6DC-656D9625C645}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{E8A733C8-BB61-498E-9D45-B0B246E964A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FastRelayHelper.Tests", "tests\FastRelayHelper.Tests\FastRelayHelper.Tests.csproj", "{E9E63746-55A3-4BB8-8A89-A1366F8BB512}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C66CB4BE-30AD-453E-9435-C4C2785B1ED4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C66CB4BE-30AD-453E-9435-C4C2785B1ED4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C66CB4BE-30AD-453E-9435-C4C2785B1ED4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C66CB4BE-30AD-453E-9435-C4C2785B1ED4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF30DC67-B7AD-44C8-B555-8FDD74462131}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF30DC67-B7AD-44C8-B555-8FDD74462131}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF30DC67-B7AD-44C8-B555-8FDD74462131}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF30DC67-B7AD-44C8-B555-8FDD74462131}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11BEFD4C-549A-4944-B6DC-656D9625C645}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11BEFD4C-549A-4944-B6DC-656D9625C645}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11BEFD4C-549A-4944-B6DC-656D9625C645}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11BEFD4C-549A-4944-B6DC-656D9625C645}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E9E63746-55A3-4BB8-8A89-A1366F8BB512}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E9E63746-55A3-4BB8-8A89-A1366F8BB512}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E9E63746-55A3-4BB8-8A89-A1366F8BB512}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E9E63746-55A3-4BB8-8A89-A1366F8BB512}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C66CB4BE-30AD-453E-9435-C4C2785B1ED4} = {72122497-7DF5-4255-85AB-85937FFECB9F}
+		{A81D58FD-9F6B-44B2-9DDC-627BFB7ECA81} = {72122497-7DF5-4255-85AB-85937FFECB9F}
+		{CF30DC67-B7AD-44C8-B555-8FDD74462131} = {72122497-7DF5-4255-85AB-85937FFECB9F}
+		{11BEFD4C-549A-4944-B6DC-656D9625C645} = {72122497-7DF5-4255-85AB-85937FFECB9F}
+		{E9E63746-55A3-4BB8-8A89-A1366F8BB512} = {E8A733C8-BB61-498E-9D45-B0B246E964A9}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FastRelayHelper.Telegram</RootNamespace>
+    <AssemblyName>FastRelayHelper.Telegram</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FastRelayHelper.Core\FastRelayHelper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog" Version="4.*" />
+    <PackageReference Include="WTelegramClient" Version="4.*" />
+  </ItemGroup>
+</Project>
