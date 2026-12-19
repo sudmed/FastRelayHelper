@@ -1,0 +1,74 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore FastRelayHelper.sln
+
+      - name: Build solution (Release)
+        run: dotnet build FastRelayHelper.sln -c Release --no-restore
+
+      - name: Run xUnit tests
+        run: dotnet test FastRelayHelper.sln -c Release --no-build --verbosity normal
+
+      - name: Publish & package Win-x64 archives
+        shell: pwsh
+        run: |
+          $proj = "src/FastRelayHelper.TrayApp/FastRelayHelper.TrayApp.csproj"
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+
+          # 1. Framework-dependent single-file build
+          dotnet publish $proj -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true -p:PublishTrimmed=false `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o publish/fd
+
+          Copy-Item "src/FastRelayHelper.TrayApp/appsettings.json" publish/fd/ -Force
+          Copy-Item "src/FastRelayHelper.TrayApp/secrets.example.json" publish/fd/ -Force
+          Compress-Archive -Path "publish/fd/*" -DestinationPath "artifacts/FastRelayHelper-win-x64.zip" -Force
+
+          # 2. Standalone (self-contained) single-file build
+          dotnet publish $proj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:PublishTrimmed=false `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o publish/standalone
+
+          Copy-Item "src/FastRelayHelper.TrayApp/appsettings.json" publish/standalone/ -Force
+          Copy-Item "src/FastRelayHelper.TrayApp/secrets.example.json" publish/standalone/ -Force
+          Compress-Archive -Path "publish/standalone/*" -DestinationPath "artifacts/FastRelayHelper-win-x64-standalone.zip" -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FastRelayHelper-Windows-Builds
+          path: artifacts/*.zip
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.zip
+          generate_release_notes: true

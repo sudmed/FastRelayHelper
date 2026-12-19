@@ -1,5 +1,8 @@
 # FastRelayHelper
 
+[![Build & Test](https://github.com/sudmed/FastRelayHelper/actions/workflows/ci.yml/badge.svg)](https://github.com/sudmed/FastRelayHelper/actions/workflows/ci.yml)  
+
+
 Фоновое десктопное приложение в системном трее Windows 10/11 на базе **.NET 8** для автоматизации продления бесплатного доступа и мониторинга персональной DoH-ссылки в Telegram-боте **@ntgw_smartdns_bot** (сервис Smart DNS Fast Relay).
 
 ## Основные возможности
